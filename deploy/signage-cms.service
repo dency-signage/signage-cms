@@ -1,0 +1,18 @@
+# Alternative to Docker: copy to /etc/systemd/system/, adjust paths, then
+#   systemctl daemon-reload && systemctl enable --now signage-cms
+# Put Caddy or nginx in front for HTTPS (see README).
+[Unit]
+Description=Signage CMS
+After=network.target
+
+[Service]
+User=cms
+WorkingDirectory=/opt/signage-cms
+EnvironmentFile=/opt/signage-cms/.env
+Environment=CMS_DATA=/var/lib/signage-cms BEHIND_PROXY=1 COOKIE_SECURE=1
+ExecStart=/opt/signage-cms/venv/bin/gunicorn -w 2 --threads 4 --timeout 600 -b 127.0.0.1:8000 app:app
+Restart=always
+StateDirectory=signage-cms
+
+[Install]
+WantedBy=multi-user.target

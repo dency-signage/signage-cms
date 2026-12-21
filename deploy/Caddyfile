@@ -1,0 +1,7 @@
+# Caddy obtains and renews the HTTPS certificate automatically for {$DOMAIN}
+{$DOMAIN} {
+	request_body {
+		max_size 1GB
+	}
+	reverse_proxy cms:8000
+}

@@ -1,0 +1,26 @@
+services:
+  cms:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      CMS_DATA: /data
+      BEHIND_PROXY: "1"
+      COOKIE_SECURE: "1"
+    volumes:
+      - cms-data:/data
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [cms]
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+volumes:
+  cms-data:
+  caddy-data:
+  caddy-config:

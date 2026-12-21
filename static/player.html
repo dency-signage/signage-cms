@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Signage Player</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" id="webmanifest" href="">
+<style>
+  html, body { margin:0; padding:0; width:100%; height:100%; background:#000; overflow:hidden; cursor:none;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #wrap { position:absolute; left:0; top:0; transform-origin:0 0; display:flex; flex-direction:column; background:#000; }
+  #zones { flex:1 1 auto; display:flex; flex-direction:column; min-height:0; }
+  .zone { position:relative; overflow:hidden; background:#000; min-height:0; }
+  .zone.hidden { display:none; }
+  .layer { position:absolute; inset:0; width:100%; height:100%; border:0; opacity:0; transition:opacity .5s ease; background:#000; }
+  .layer.on { opacity:1; }
+  .lite .layer { transition:none; }
+  img.layer, video.layer { object-fit:contain; }
+  #ticker { flex:0 0 auto; overflow:hidden; white-space:nowrap; position:relative; display:none; align-items:center; }
+  #ticker.on { display:block; }
+  #track { position:absolute; left:0; top:50%; display:inline-block; will-change:transform; font-weight:600; transform:translateY(-50%); }
+  #idle { position:absolute; inset:0; display:none; align-items:center; justify-content:center; flex-direction:column;
+    color:#6b7280; text-align:center; font-size:2.2vmin; gap:1vmin; }
+  #idle b { color:#9ca3af; font-size:3vmin; font-weight:600; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="zones">
+    <div class="zone" id="z-main"></div>
+    <div class="zone hidden" id="z-side"></div>
+  </div>
+  <div id="ticker"><span id="track"></span></div>
+  <div id="idle"><b id="idle-name"></b><span id="idle-msg">Waiting for content&hellip;</span></div>
+</div>
+<script src="/static/player.js"></script>
+</body>
+</html>

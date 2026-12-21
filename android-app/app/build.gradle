@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.pccare.signage'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.pccare.signage'
+        minSdk 26          // Android 8.0; the target board runs Android 11 (API 30)
+        targetSdk 30       // match the board: avoids Android 12+ background-start and export rules
+        versionCode 1
+        versionName '1.0.0'
+        manifestPlaceholders = [cleartext: 'false']
+    }
+
+    buildTypes {
+        debug {
+            manifestPlaceholders = [cleartext: 'true']    // allows http:// for a lab server
+        }
+        release {
+            minifyEnabled false                           // the app is ~100 KB; nothing to shrink, nothing to break
+            manifestPlaceholders = [cleartext: 'false']   // production must use https://
+            signingConfig signingConfigs.debug            // replace with your own keystore if you distribute widely
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+// no dependencies on purpose: framework classes only
